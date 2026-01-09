@@ -1,0 +1,157 @@
+/* =========================================
+   BASE STYLES
+   ========================================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: #ffffff;
+  line-height: 1.6;
+  overflow-x: hidden;
+  background-color: #000;
+}
+
+/* =========================================
+   BACKGROUND & ATMOSPHERE
+   ========================================= */
+.trailer-page {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #000000 0%, #1a0000 50%, #330000 100%);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 2rem;
+}
+
+.trailer-page::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image: 
+    radial-gradient(circle at 80% 20%, rgba(255, 0, 0, 0.3) 0%, transparent 50%),
+    radial-gradient(circle at 20% 80%, rgba(139, 0, 0, 0.2) 0%, transparent 50%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* =========================================
+   CLOSE BUTTON (Style dari Poster)
+   ========================================= */
+.close-btn {
+  position: fixed;
+  top: 2rem;
+  right: 2rem;
+  font-size: 2.5rem;
+  color: #ffffff;
+  text-decoration: none;
+  width: 50px;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.5);
+  border-radius: 50%;
+  transition: all 0.3s ease;
+  z-index: 100;
+  cursor: pointer;
+  line-height: 1;
+  font-weight: 300;
+  border: 1px solid rgba(255,255,255,0.1); /* Opsional: tambah border tipis */
+}
+
+.close-btn:hover {
+  background: rgba(255, 0, 0, 0.8);
+  transform: rotate(90deg) scale(1.1);
+}
+
+/* =========================================
+   CONTAINER UTAMA
+   ========================================= */
+.trailer-content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 1000px;
+  text-align: center;
+  animation: fadeInUp 1s ease-out;
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* =========================================
+   TYPOGRAPHY
+   ========================================= */
+.trailer-title {
+  font-size: 3rem;
+  font-weight: 900;
+  letter-spacing: 0.05em;
+  margin-bottom: 2rem;
+  text-transform: uppercase;
+  text-shadow: 3px 3px 10px rgba(0, 0, 0, 0.8);
+  color: #fff;
+}
+
+.trailer-title span {
+  color: #ff4444;
+}
+
+/* =========================================
+   VIDEO WRAPPER
+   ========================================= */
+.video-frame {
+  position: relative;
+  width: 100%;
+  padding-bottom: 56.25%; /* Rasio 16:9 */
+  height: 0;
+  background: #000;
+  border: 1px solid #333;
+  box-shadow: 0 0 30px rgba(255, 0, 0, 0.15);
+  border-radius: 8px;
+  overflow: hidden;
+  margin-bottom: 0; /* Margin dihapus karena sudah tidak ada tombol bawah */
+}
+
+.video-frame video {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border: none;
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+   ========================================= */
+@media (max-width: 768px) {
+  .trailer-title {
+    font-size: 2rem;
+  }
+  
+  .trailer-page {
+    padding: 1rem;
+  }
+}
+
+/* Responsive khusus Close Button (Sama seperti Poster) */
+@media (max-width: 640px) {
+  .close-btn {
+    top: 1rem;
+    right: 1rem;
+    width: 40px;
+    height: 40px;
+    font-size: 2rem;
+  }
+}
